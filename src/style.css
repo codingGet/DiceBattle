@@ -132,8 +132,9 @@ code { background: var(--card); border: 2px solid var(--ink); padding: 0 5px; bo
 .dice-row.theirs .die { background: #e8eeff; }
 .die .sym { font-size: 30px; line-height: 1; }
 .die .sym.q { font-family: var(--display); color: var(--gray); }
-.die .num { position: absolute; left: 4px; top: 2px; font-family: var(--display); font-size: 12px; }
-.die .lock { position: absolute; top: -10px; right: -10px; font-size: 13px; background: var(--card); border: 2px solid var(--ink); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+.die .num { position: absolute; left: -9px; top: -9px; z-index: 2; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; background: var(--ink); color: #fff; border: 2px solid #fff; box-shadow: 2px 2px 0 var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 15px; font-weight: 900; line-height: 1; transform: rotate(calc(var(--r, 0deg) * -1)); pointer-events: none; }
+.die.locked .num { background: var(--red, #e63946); }
+.die .lock { position: absolute; bottom: -10px; right: -10px; font-size: 13px; background: var(--card); border: 2px solid var(--ink); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
 .die.locked { background: var(--yellow); transform: translate(3px, 3px) rotate(0deg); box-shadow: 1px 1px 0 var(--ink); }
 .die.pickable { animation: pulse .9s infinite; }
 .die.rolling { animation: roll .45s cubic-bezier(.3, 1.4, .5, 1); }
@@ -367,7 +368,7 @@ body.quake .shell > main, body.quake .scoreboard { animation: quake .28s; }
   .hl-tip { display: none; }
   .hl-pick { padding: 2px 8px; }
   .dice-row { gap: 6px; }
-  .die { width: 46px; height: 46px; border-radius: 11px; } .die .sym { font-size: 22px; }
+  .die { width: 46px; height: 46px; border-radius: 11px; } .die .sym { font-size: 22px; } .die .num { min-width: 20px; height: 20px; font-size: 13px; left: -7px; top: -7px; }
   .sb-side { padding: 6px; }
   .sb-hp .big { font-size: 40px; letter-spacing: -1px; }
   .sb-hp small { display: none; }
