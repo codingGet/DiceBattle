@@ -2,6 +2,8 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  // 本地开发用 '/'；部署到 GitHub Pages 时由工作流设置 BASE_PATH=/DiceBattle/
+  base: process.env.BASE_PATH || '/',
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',

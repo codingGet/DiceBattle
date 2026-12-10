@@ -4,7 +4,7 @@ export default {
   id: 'template',
   name: '示例模板',
   color: '#b44dff',
-  // portrait: '/art/heroes/xxx.jpg', // 可选：英雄头像（缺省使用徽章占位图）
+  // portrait: `${import.meta.env.BASE_URL}art/heroes/xxx.jpg`, // 可选：英雄头像（缺省使用徽章占位图）
   hp: 50,
   // 骰面：下标 0-5 对应点数 1-6，值为符号 id
   faces: ['atk', 'atk', 'atk', 'def', 'def', 'core'],

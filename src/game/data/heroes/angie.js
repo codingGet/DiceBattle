@@ -1,6 +1,7 @@
 // 蜘蛛女王·安琪 —— 原创英雄（中国红梅风蜘蛛女侠）。
 // 技能、卡牌、数值均为本作原创设计；美术由 Codex 绘制，见 public/art/heroes/angie/。
-const A = '/art/heroes/angie/';
+// 用 BASE_URL 拼路径，部署在子路径（如 GitHub Pages 的 /DiceBattle/）时也能找到图片
+const A = `${import.meta.env.BASE_URL}art/heroes/angie/`;
 
 export default {
   id: 'angie',

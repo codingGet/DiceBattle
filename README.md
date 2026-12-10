@@ -1,5 +1,7 @@
 # 骰战对决（单机 1v1 骰子卡牌对战 PWA）
 
+**在线试玩：** https://codingget.github.io/DiceBattle/
+
 模式：**人机对战**（玩家 0 = 你，玩家 1 = AI）、**双人同屏**（轮流操作；每次换人——包括防御时——先显示交接遮罩，隐藏对方手牌）。
 
 框架：[boardgame.io](https://boardgame.io) 0.50 + Vite + vite-plugin-pwa（原生 JS，无 UI 框架）。
@@ -10,6 +12,10 @@ npm run dev      # 开发，http://localhost:5173 （加 ?demo=1 使用示例模
 npm run build    # 产出 dist/，可部署到任意静态托管，支持离线与"添加到主屏幕"
 npm run sim      # 无界面 AI 对 AI 模拟，检查规则与平衡：npm run sim -- 100
 ```
+
+## 部署
+`npm run deploy`：以仓库名为子路径构建（`BASE_PATH=/<仓库>/`），把 `dist` 推送到 `gh-pages` 分支，由 GitHub Pages 发布。
+本地模拟线上路径（PowerShell）：`$env:BASE_PATH='/DiceBattle/'; npm run build; npx vite preview --base /DiceBattle/`
 
 ## 目录
 | 路径 | 作用 |

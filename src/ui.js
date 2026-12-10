@@ -7,7 +7,7 @@ import {
   TIMING_LABEL, MAX_CP, HAND_LIMIT, DEFAULT_HP,
 } from './game/rules.js';
 
-const PORTRAIT = '/art/emblem.jpg'; // 英雄未设置 portrait 时的占位图
+const PORTRAIT = `${import.meta.env.BASE_URL}art/emblem.jpg`; // 英雄未设置 portrait 时的占位图
 const STEP_LABEL = { main1: '主阶段 1', offense: '进攻掷骰', defense: '防御掷骰', main2: '主阶段 2', discard: '弃牌阶段' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -889,8 +889,11 @@ export class GameView {
 
   showLog() {
     const { G } = this.state;
-    this.modal(`<h3>战斗日志</h3><div class="log">${G.log.slice().reverse().map((l) => `<div>${esc(l)}</div>`).join('')}</div>`,
+    this.modal(`<h3>战斗日志</h3><div class="log">${G.log.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`,
       [['关闭', 'close']], 'log');
+    // 先发生的在上、后发生的在下：打开时滚到底部，直接看到最新记录
+    const box = this.modalRoot.querySelector('.log');
+    if (box) box.scrollTop = box.scrollHeight;
   }
 
   showGameOver(go) {
