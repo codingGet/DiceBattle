@@ -1,0 +1,8 @@
+node_modules
+dist
+garden-gpt-image-2/image
+# 参考资料（第三方版权内容，不公开）
+CHINA SPIDER QUEEN/
+.claude/settings.local.json
+.env*
+*.log

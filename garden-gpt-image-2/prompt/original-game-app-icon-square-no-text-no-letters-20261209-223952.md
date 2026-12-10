@@ -1,0 +1,2 @@
+Original game app icon, square, no text, no letters.
+Neo-brutalist sticker style: a chunky six-sided die tilted at a playful angle, flat fills in clashing colors (bright tomato red-orange faces, electric cobalt blue pips, a fluorescent yellow lightning bolt crossing behind it), every shape outlined with a very thick solid black stroke, a hard offset black drop shadow (no blur) down-right, white sticker border die-cut around the whole emblem, on a flat cream paper background. Bold, graphic, playful, print-like, minimal shading, centered with padding.

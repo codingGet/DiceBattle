@@ -1,0 +1,14 @@
+// 状态效果定义。行为逻辑在 src/game/game.js 中按 id 实现。
+export const STATUSES = {
+  burn:   { name: '灼烧', icon: '🔥', max: 3, negative: true,  desc: '维持阶段：每层失去 1 点生命，然后移除 1 层。' },
+  poison: { name: '中毒', icon: '☠️', max: 3, negative: true,  desc: '维持阶段：每层失去 1 点生命（不会自行消失）。' },
+  stun:   { name: '眩晕', icon: '💫', max: 1, negative: true,  desc: '跳过下一次进攻掷骰阶段，然后移除。' },
+  weaken: { name: '虚弱', icon: '🥀', max: 1, negative: true,  desc: '下一次攻击伤害 -2，然后移除。' },
+  shield: { name: '护盾', icon: '🛡️', max: 3, negative: false, desc: '受到普通伤害时消耗 1 层，抵挡至多 3 点。' },
+  evade:  { name: '闪避', icon: '💨', max: 2, negative: false, desc: '被非终极技能攻击时消耗 1 层并掷 1 骰：1-2 则完全闪避。' },
+  rage:   { name: '狂怒', icon: '💢', max: 3, negative: false, desc: '下一次攻击每层 +1 伤害，攻击后清空。' },
+  // —— 蜘蛛女王·安琪 ——
+  chain:    { name: '连环梅', icon: '🌸', img: '/art/heroes/angie/st-chain.png', max: 1, negative: false, desc: '你的攻击结算后自动消耗：追加 2 点追击伤害（不触发防御）。' },
+  entangle: { name: '梅网缚', icon: '🕸️', img: '/art/heroes/angie/st-entangle.png', max: 1, negative: true, desc: '下一次受到普通伤害攻击时无法掷防御骰，然后移除。' },
+  veil:     { name: '红纱匿影', icon: '🧣', img: '/art/heroes/angie/st-veil.png', max: 1, negative: false, desc: '受到终极技能或不可防御伤害的攻击时自动消耗，该次伤害减半（向下取整）。' },
+};

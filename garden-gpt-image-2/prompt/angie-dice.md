@@ -1,0 +1,6 @@
+A clean icon sheet of three game dice face symbols, arranged in a row on cream rice paper, each inside a rounded square dark-ink tile with a thick black border:
+1) "Silk" (蛛丝): a graceful hand making a thread-casting gesture with a single glowing silver silk thread curling into a small plum blossom.
+2) "Web" (蛛网): an octagonal spider web whose center is a crimson five-petal plum blossom.
+3) "Spider" (蜘蛛): an elegant crimson spider emblem whose body is a plum blossom and whose legs are curved ink brush strokes, with tiny gold accents.
+Icons are bold, simple, instantly readable at small sizes, flat colors with ink texture, centered and evenly spaced.
+Art style: Chinese red plum blossom (红梅) aesthetic fused with bold sticker illustration — gongbi fine-line detail and sumi ink-wash textures on cream rice paper, crimson plum blossoms with gold stamens, black ink branches, a red seal-stamp accent. Thick confident black outlines and a subtle hard drop shadow so it reads like a die-cut sticker. Palette: ink black, crimson/vermilion, plum pink, cream, small touches of gold. Original character design; no superhero mask, no spider-logo chest emblem, no red-and-black web-pattern bodysuit, no text, no letters, no watermark.

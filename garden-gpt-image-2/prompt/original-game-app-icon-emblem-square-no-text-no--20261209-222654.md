@@ -1,0 +1,2 @@
+Original game app icon / emblem, square, no text, no letters.
+A bold glowing golden-amber six-sided die at a slight 3/4 angle, edges outlined in neon cyan, two crossed neon energy blades behind it (magenta and cyan), small floating pixel squares around, on a deep indigo radial background with a subtle perspective grid at the bottom. Strong silhouette that reads at small sizes, centered with comfortable padding, polished game-icon illustration, no watermark.

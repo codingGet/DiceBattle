@@ -1,0 +1,2 @@
+Original card back design, portrait 2:3, no text, no letters, no existing brand marks.
+Neo-brutalist sticker / risograph style: cream paper card with a very thick black rounded border, bold diagonal stripes of cobalt blue and tomato red-orange in the background, a central fluorescent-yellow starburst badge with thick black outline holding a simple flat black-outlined die icon, small black halftone dot patterns in the corners, hard offset black shadow under the badge. Flat colors, crisp lines, slight paper grain, symmetrical, the card fills the whole image edge to edge.
