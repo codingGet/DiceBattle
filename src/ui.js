@@ -2,6 +2,7 @@
 // 外壳（跑马灯、吸顶记分板、抽屉、参考线、印章层）只建一次，每次状态更新只刷新内容，
 // 这样吸顶、拖拽、抽屉等交互在 AI 行动时不会被打断。
 import { STATUSES } from './game/data/statuses.js';
+import { GENERIC_CARDS } from './game/data/cards.js';
 import {
   satisfies, abilityView, describeEffects, describeCard, describeDefense,
   TIMING_LABEL, MAX_CP, HAND_LIMIT, DEFAULT_HP,
@@ -47,6 +48,7 @@ const SHELL = `
   <aside class="drawer" id="drawer" aria-hidden="true"></aside>
   <div class="refline" id="refline"></div>
   <div class="stamp-layer" id="stamps"></div>
+  <button class="help-fab" data-act="help" title="英雄面板、骰面与卡牌说明">说明</button>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
       <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.5"/>
@@ -95,7 +97,7 @@ export class GameView {
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('pointermove', this.onPMove);
     window.removeEventListener('pointerup', this.onPUp);
-    this.root.classList.remove('shell', 'handoff-mode', 'drawer-open', 'hl-on');
+    this.root.classList.remove('shell', 'handoff-mode', 'drawer-open', 'hl-on', 'modal-open');
     this.root.onclick = null;
     this.closeModal();
   }
@@ -772,6 +774,7 @@ export class GameView {
       case 'confirm': if (this.ui.selected) { this.closeDrawer(); this.dispatch('selectAbility', this.ui.selected); } return;
       case 'quit': return this.onQuit();
       case 'jump': return this.jump(b.dataset.go);
+      case 'help': return this.showHelp(this.viewer, 'hero');
       case 'hl-pin': return this.togglePin(b.dataset.sym);
       case 'reset-layout': {
         const hero = this.h.heroById[G.players[this.viewer].heroId];
@@ -831,18 +834,20 @@ export class GameView {
       }
       return this.dispatch('playCard', arg);
     }
+    if (kind === 'help') return this.showHelp(arg, arg2);
     if (kind === 'val') { this.closeModal(); return this.dispatch('playCard', arg, { die: +arg2, value: +b.dataset.v }); }
   }
 
   // ================= 弹窗 =================
   modal(html, buttons = [], kind = 'generic') {
     this.modalKind = kind;
+    this.root.classList.add('modal-open');
     this.modalRoot.innerHTML = `<div class="modal-bg"><div class="modal">${html}
       <div class="modal-btns">${buttons.map(([t, m, cls = '', dis = false]) => `<button class="btn ${cls}" data-m="${m}" ${dis ? 'disabled' : ''}>${t}</button>`).join('')}</div>
     </div></div>`;
   }
 
-  closeModal() { if (this.modalKind === 'gameover') this.goDismissed = true; this.modalRoot.innerHTML = ''; this.modalKind = null; }
+  closeModal() { if (this.modalKind === 'gameover') this.goDismissed = true; this.modalRoot.innerHTML = ''; this.modalKind = null; this.root.classList.remove('modal-open'); }
 
   showCard(uid) {
     const { G, ctx } = this.state;
@@ -885,6 +890,46 @@ export class GameView {
       <p><b>防御：${esc(hero.defense.name)}</b> — ${esc(describeDefense(hero.defense, hero))}</p>
       <div class="board-grid in-modal">${this.abilityTiles(pid, G, false)}</div>`,
     [['关闭', 'close'], ['退出对局', 'quit', 'ghost']]);
+  }
+
+  // 说明：英雄面板 / 骰面 / 卡牌列表 / 状态
+  showHelp(pid = this.viewer, tab = 'hero') {
+    const { G } = this.state;
+    const hero = this.h.heroById[G.players[pid].heroId];
+    const other = pid === '0' ? '1' : '0';
+    const tabs = [['hero', '英雄面板'], ['dice', '骰面'], ['cards', '卡牌列表'], ['status', '状态']];
+    let body = '';
+    if (tab === 'hero') {
+      body = `${hero.art ? `<div class="help-banner" style="${artBg(hero.art)}"></div>` : ''}
+        <h3>${esc(hero.name)} <small class="help-hp">生命 ${hero.hp || 50}</small></h3>
+        ${hero.title ? `<p class="hero-title">“${esc(hero.title)}”</p>` : ''}
+        <p><b>防御：${esc(hero.defense.name)}</b>（掷 ${hero.defense.dice} 颗）— ${esc(describeDefense(hero.defense, hero))}</p>
+        <div class="board-grid in-modal">${this.abilityTiles(pid, G, false)}</div>`;
+    } else if (tab === 'dice') {
+      const count = {};
+      hero.faces.forEach((f) => { count[f] = (count[f] || 0) + 1; });
+      body = `<p class="help-lead">每颗骰子 6 个面，点数 1–6 对应以下符号。顺子技能看点数，其他技能看符号。</p>
+        <div class="help-faces">${hero.faces.map((f, i) => `<div class="help-face"><span class="die"><span class="sym">${symHtml(hero.symbols[f], f)}</span><span class="num">${i + 1}</span></span><b>${esc(hero.symbols[f]?.name || f)}</b></div>`).join('')}</div>
+        <ul class="help-list">${Object.entries(count).map(([f, n]) => `<li>${symHtml(hero.symbols[f], f)} <b>${esc(hero.symbols[f]?.name || f)}</b>：${n} 面，每颗骰子 ${Math.round((n / 6) * 100)}% 概率</li>`).join('')}</ul>`;
+    } else if (tab === 'cards') {
+      const list = [...(hero.cards || []).map((c) => ({ ...c, mine: true })), ...GENERIC_CARDS];
+      const total = list.reduce((n, c) => n + (c.count || 1), 0);
+      body = `<p class="help-lead">牌库共 ${total} 张：英雄专属 ${(hero.cards || []).reduce((n, c) => n + (c.count || 1), 0)} 张 + 通用卡。</p>
+        <div class="help-cards">${list.map((c) => `<div class="card ref t-${c.timing}">
+          <span class="cost">${c.cost}</span><span class="cnt">×${c.count || 1}</span>
+          ${cardArtHtml(c)}<b>${esc(c.name)}</b>
+          <small class="timing">${TIMING_LABEL[c.timing]}${c.mine ? ' · 专属' : ''}</small>
+          <span class="cdesc">${esc(describeCard(c, hero))}</span></div>`).join('')}</div>
+        <p class="help-lead">卡牌时机：主阶段 = 主阶段 1/2 使用；掷骰阶段 = 自己进攻掷骰后使用；即时 = 轮到你操作时随时使用。出售任意手牌 +1 CP。</p>`;
+    } else {
+      body = `<ul class="help-status">${Object.entries(STATUSES).map(([id, st]) => `<li><span class="status ${st.negative ? 'neg' : 'pos'}">${stHtml(id)}</span><div><b>${esc(st.name)}</b> <small>${st.negative ? '负面' : '正面'} · 上限 ${st.max}</small><p>${esc(st.desc)}</p></div></li>`).join('')}</ul>`;
+    }
+    this.modal(`<div class="help-head">
+        <div class="seg help-tabs">${tabs.map(([k, t]) => `<button class="${k === tab ? 'on' : ''}" data-m="help:${pid}:${k}">${t}</button>`).join('')}</div>
+        <button class="mini" data-m="help:${other}:${tab}">看${this.labels[+other]}</button>
+      </div>
+      <p class="help-who">${this.labels[+pid]} · ${esc(hero.name)}</p>
+      <div class="help-body">${body}</div>`, [['关闭', 'close']], 'help');
   }
 
   showLog() {
