@@ -6,3 +6,8 @@ CHINA SPIDER QUEEN/
 .claude/settings.local.json
 .env*
 *.log
+冰霜亡灵-天翼/
+科技装甲-杰特/
+# 参考照片（任何文件夹里的 WhatsApp 图片都不公开）
+**/WhatsApp Image*
+**/WhatsApp Unknown*/

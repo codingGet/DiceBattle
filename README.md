@@ -52,3 +52,6 @@ npm run sim      # 无界面 AI 对 AI 模拟，检查规则与平衡：npm run 
 
 ### 已收录英雄
 - **蜘蛛女王·安琪**（`angie.js`）：原创中国红梅风蜘蛛女侠。骰面 蛛丝 / 梅网 / 梅蛛；专属状态 连环梅（攻击后追击 2）、梅网缚（下次受攻击无法防御）、红纱匿影（终极 / 不可防御伤害减半）。美术由 Codex 绘制，提示词在 `garden-gpt-image-2/prompt/angie/`。
+- **冰霜亡灵·天翼**（`tianyi.js`）：原创冰霜元素女亡灵。骰面 霜晶 / 冥魂 / 寒翼 / 冰冠；专属状态 冰封（下次进攻少掷 1 次）、霜蚀（每层少掷 1 颗防御骰）、寒魄（攻击后每层让对手失去 1 生命）。美术由 Codex 绘制，提示词在 `garden-gpt-image-2/prompt/tianyi/`。
+
+平衡测试：`node scripts/sim.mjs 1000 tianyi angie`（指定两个英雄 id 只打这一对）。

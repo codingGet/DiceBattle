@@ -6,11 +6,12 @@ import template from '../src/game/data/heroes/_template.js';
 import { HEROES } from '../src/game/data/heroes/index.js';
 
 const heroes = [...HEROES, template];
-export function run(N = 20) {
+export function run(N = 20, pair = []) {
 const stats = { '0': 0, '1': 0, draw: 0, stuck: 0, turns: 0, heroWins: {} };
 for (let g = 0; g < N; g++) {
   const first = g % 2;
-  const game = makeGame({ heroes, picks: [heroes[g % heroes.length].id, heroes[(g + 1) % heroes.length].id], first });
+  const picks = pair.length === 2 ? (g % 4 < 2 ? pair : [pair[1], pair[0]]) : [heroes[g % heroes.length].id, heroes[(g + 1) % heroes.length].id];
+  const game = makeGame({ heroes, picks, first });
   const c = Client({ game, numPlayers: 2 });
   c.start();
   const decide = createAI(game.helpers);

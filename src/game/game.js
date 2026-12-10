@@ -132,6 +132,12 @@ export function makeGame(cfg) {
     }
     G.step = 'offense';
     G.rollsLeft = ROLLS_PER_TURN;
+    // 冰封：本次进攻少掷 1 次
+    if (p.statuses.freeze) {
+      p.statuses.freeze = 0;
+      G.rollsLeft = Math.max(1, ROLLS_PER_TURN - 1);
+      log(G, `${pname(G, pid)} 被冰封，本次只能掷 ${G.rollsLeft} 次`);
+    }
     resetDice(G, pid, OFFENSE_DICE);
   };
 
@@ -183,6 +189,13 @@ export function makeGame(cfg) {
       G.players[att].statuses.chain = 0;
       log(G, `${pname(G, att)} 发动连环梅追击`);
       dealDamage(G, def, 2);
+    }
+    // 寒魄：命中后每层让对手失去 1 点生命（本次攻击新获得的不会立刻触发）
+    const ice = G.players[att].statuses.icesoul || 0;
+    if (pa.attack && !pa.evaded && ice > 0) {
+      G.players[att].statuses.icesoul = 0;
+      log(G, `${pname(G, att)} 释放寒魄 ×${ice}`);
+      loseHp(G, def, ice, '寒魄');
     }
     // 自身效果（即使被闪避也生效）
     for (const e of pa.effects) {
@@ -321,7 +334,14 @@ export function makeGame(cfg) {
       if (attack && !ab.ultimate && !G.pending.evaded) {
         G.step = 'defense';
         G.awaiting = def;
-        resetDice(G, def, hero(G, def).defense.dice);
+        // 霜蚀：每层少掷 1 颗防御骰（至少 1 颗），防御后清空
+        let n = hero(G, def).defense.dice;
+        if (ds.frostbite) {
+          n = Math.max(1, n - ds.frostbite);
+          log(G, `${pname(G, def)} 受霜蚀影响，只能掷 ${n} 颗防御骰`);
+          ds.frostbite = 0;
+        }
+        resetDice(G, def, n);
       } else {
         finalizeAttack(G, null, random);
       }
