@@ -41,7 +41,7 @@ export default {
       req: { type: 'symbols', need: { spider: 5 } }, effects: [{ udmg: 12 }, { inflict: 'entangle', n: 1 }, { gain: 'veil', n: 1 }] },
   ],
   defense: { name: '梅影护身', art: A + 'ab-defense.jpg', dice: 3,
-    perSymbol: { silk: { reflect: 1 }, spider: { heal: 1 } } },
+    perSymbol: { silk: { reflect: 1 } } },
   cards: [
     { id: 'an_up_silk3', name: '升级·银丝点穴', art: A + 'card-up-silk3.jpg', cost: 2, timing: 'main', count: 1, effects: [{ upgrade: 'silk3' }] },
     { id: 'an_up_lure',  name: '升级·梅网诱捕', art: A + 'card-up-lure.jpg',  cost: 2, timing: 'main', count: 1, effects: [{ upgrade: 'lure' }] },

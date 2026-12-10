@@ -338,7 +338,8 @@ export function makeGame(cfg) {
         if (!r) continue;
         for (const k of Object.keys(res)) res[k] += (r[k] || 0) * n;
       }
-      log(G, `${pname(G, playerID)} 发动防御【${h.defense.name}】：减伤 ${res.block}${res.reflect ? '，反伤 ' + res.reflect : ''}${res.heal ? '，回复 ' + res.heal : ''}`);
+      const parts = [res.block && `减伤 ${res.block}`, res.reflect && `反伤 ${res.reflect}`, res.heal && `回复 ${res.heal}`].filter(Boolean);
+      log(G, `${pname(G, playerID)} 发动防御【${h.defense.name}】：${parts.join('，') || '无效果'}`);
       finalizeAttack(G, res, random);
     },
 

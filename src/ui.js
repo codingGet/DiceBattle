@@ -33,6 +33,8 @@ function cardGlyph(card) {
 // 英雄美术：有图片用图片，没有就回退到 emoji
 const symHtml = (sy, id) => (sy?.img ? `<img class="si" src="${sy.img}" alt="${sy.name || id}" draggable="false">` : (sy?.icon || id));
 const stHtml = (id) => (STATUSES[id]?.img ? `<img class="si" src="${STATUSES[id].img}" alt="${STATUSES[id].name}" draggable="false">` : (STATUSES[id]?.icon || id));
+// 防御说明：符号用真实骰面图片（带名称），不用 emoji
+const defenseHtml = (d, hero) => describeDefense(d, hero, (sy) => `<span class="chip sm def-sym" data-sym="${sy}">${symHtml(hero.symbols[sy], sy)}</span>${esc(hero.symbols[sy]?.name || sy)}`);
 const artBg = (url) => `background-image:url('${url}')`;
 const cardArtHtml = (card) => (card.art
   ? `<div class="card-art has-img" style="${artBg(card.art)}"></div>`
@@ -652,7 +654,7 @@ export class GameView {
       tone = 'mint';
       html = `${d.art ? `<div class="dw-art" style="${artBg(d.art)}"></div>` : ''}<p class="dw-kicker">防御能力</p><h2>${esc(d.name)}</h2>
         <p class="dw-req"><span class="chip-label">防御骰 ×${d.dice}</span></p>
-        <p>${esc(describeDefense(d, hero))}</p>
+        <p>${defenseHtml(d, hero)}</p>
         <p class="dw-note">被非终极技能攻击时，由防守方掷骰结算。</p>`;
     } else {
       const raw = hero.abilities.find((x) => x.id === id);
@@ -697,7 +699,7 @@ export class GameView {
     let stamp = null;
     for (const line of fresh) {
       let m;
-      if ((m = line.match(/发动防御【(.+?)】：减伤 (\d+)/))) stamp = { big: '格挡', small: `${m[1]} · 减伤 ${m[2]}`, cls: 'blue' };
+      if ((m = line.match(/发动防御【(.+?)】：(.+)/))) stamp = { big: /减伤/.test(m[2]) ? '格挡' : '防御', small: `${m[1]} · ${m[2]}`, cls: 'blue' };
       else if (/成功闪避/.test(line)) stamp = { big: '闪避', small: '攻击落空', cls: 'blue' };
       else if ((m = line.match(/发动【(.+?)】/))) stamp = { big: /终极/.test(line) ? '终极' : '发动', small: m[1], cls: 'red' };
       else if (/放弃攻击/.test(line)) stamp = { big: '放弃', small: '本回合不攻击', cls: 'gray' };
@@ -886,7 +888,7 @@ export class GameView {
     this.modal(`${hero.art ? `<div class="hero-banner" style="${artBg(hero.art)}"></div>` : ''}<h3>${esc(hero.name)}</h3>
       ${hero.title ? `<p class="hero-title">“${esc(hero.title)}”</p>` : ''}
       <div class="faces">${faces}</div>
-      <p><b>防御：${esc(hero.defense.name)}</b> — ${esc(describeDefense(hero.defense, hero))}</p>
+      <p><b>防御：${esc(hero.defense.name)}</b> — ${defenseHtml(hero.defense, hero)}</p>
       <div class="board-grid in-modal">${this.abilityTiles(pid, G, false)}</div>`,
     [['关闭', 'close'], ['退出对局', 'quit', 'ghost']]);
   }
@@ -902,7 +904,7 @@ export class GameView {
       body = `${hero.art ? `<div class="help-banner" style="${artBg(hero.art)}"></div>` : ''}
         <h3>${esc(hero.name)} <small class="help-hp">生命 ${hero.hp || 50}</small></h3>
         ${hero.title ? `<p class="hero-title">“${esc(hero.title)}”</p>` : ''}
-        <p><b>防御：${esc(hero.defense.name)}</b>（掷 ${hero.defense.dice} 颗）— ${esc(describeDefense(hero.defense, hero))}</p>
+        <p><b>防御：${esc(hero.defense.name)}</b>（掷 ${hero.defense.dice} 颗）— ${defenseHtml(hero.defense, hero)}</p>
         <div class="board-grid in-modal">${this.abilityTiles(pid, G, false)}</div>`;
     } else if (tab === 'dice') {
       const count = {};

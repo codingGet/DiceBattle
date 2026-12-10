@@ -109,15 +109,15 @@ export function describeCard(card, hero) {
 
 export const TIMING_LABEL = { main: '主阶段', roll: '掷骰阶段', instant: '即时' };
 
-export function describeDefense(def, hero) {
+// icon(s) 可自定义符号的显示方式（界面传入骰面图片），默认用符号的文字图标
+export function describeDefense(def, hero, icon = (s) => hero.symbols[s]?.icon || s) {
   const parts = Object.entries(def.perSymbol).map(([s, r]) => {
-    const icon = hero.symbols[s]?.icon || s;
     const bits = [];
     if (r.block) bits.push(`减伤 ${r.block}`);
     if (r.reflect) bits.push(`反伤 ${r.reflect}`);
     if (r.heal) bits.push(`回复 ${r.heal}`);
     if (r.cp) bits.push(`+${r.cp} CP`);
-    return `${icon}：${bits.join('、')}`;
+    return `${icon(s)}：${bits.join('、')}`;
   });
   return `掷 ${def.dice} 颗骰，每个 ${parts.join('；')}`;
 }
