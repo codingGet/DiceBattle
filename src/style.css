@@ -302,7 +302,7 @@ body.quake .shell > main, body.quake .scoreboard { animation: quake .28s; }
 .go { text-align: center; font-size: 2.6em; color: var(--yellow); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--ink); }
 
 /* 说明按钮与弹窗 */
-.def-sym { vertical-align: middle; margin: 0 3px 0 2px; }
+.def-sym { vertical-align: middle; margin: 0 4px; }
 
 .board-head .help-btn { margin-left: auto; background: var(--yellow); }
 .modal:has(.help-head) { max-width: 760px; }

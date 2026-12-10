@@ -119,5 +119,5 @@ export function describeDefense(def, hero, icon = (s) => hero.symbols[s]?.icon |
     if (r.cp) bits.push(`+${r.cp} CP`);
     return `${icon(s)}：${bits.join('、')}`;
   });
-  return `掷 ${def.dice} 颗骰，每个 ${parts.join('；')}`;
+  return `掷 ${def.dice} 颗骰，每个${parts.join('；')}`;
 }
