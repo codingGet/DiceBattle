@@ -48,7 +48,6 @@ const SHELL = `
   <aside class="drawer" id="drawer" aria-hidden="true"></aside>
   <div class="refline" id="refline"></div>
   <div class="stamp-layer" id="stamps"></div>
-  <button class="help-fab" data-act="help" title="英雄面板、骰面与卡牌说明">说明</button>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
       <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.5"/>
@@ -423,7 +422,7 @@ export class GameView {
   abilityBoard(pid, G, myTurn) {
     const hero = this.h.heroById[G.players[pid].heroId];
     return `<section class="board">
-      <div class="board-head"><b>技能板</b><small>拖动贴纸可重新排列 · 点击查看详情</small><button class="mini" data-act="reset-layout">复位</button></div>
+      <div class="board-head"><b>技能板</b><small>拖动贴纸可重新排列 · 点击查看详情</small><button class="mini help-btn" data-act="help" title="英雄面板、骰面与卡牌说明">说明</button><button class="mini" data-act="reset-layout">复位</button></div>
       <div class="hl-bar"><span>荧光笔</span>${Object.entries(hero.symbols).map(([id, sy]) =>
         `<button class="hl-pick ${this.hlPin === id ? 'pinned' : ''}" data-act="hl-pin" data-sym="${id}" aria-pressed="${this.hlPin === id}">${symHtml(sy, id)}<small>${esc(sy.name || id)}</small></button>`).join('')}<small class="hl-tip">点符号锁定高亮 · 长按骰子临时查看</small></div>
       <div class="board-grid drag" data-hero="${hero.id}">${this.abilityTiles(pid, G, myTurn)}</div>

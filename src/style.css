@@ -106,7 +106,7 @@ code { background: var(--card); border: 2px solid var(--ink); padding: 0 5px; bo
 @keyframes rebound { 0% { transform: scaleY(.85); transform-origin: top; } 60% { transform: scaleY(1.04); } 100% { transform: none; } }
 
 /* ---------- 对局主体 ---------- */
-.game { max-width: 880px; margin: 0 auto; padding: 12px 10px 92px; display: flex; flex-direction: column; gap: 12px; transition: margin .3s; }
+.game { max-width: 880px; margin: 0 auto; padding: 12px 10px 24px; display: flex; flex-direction: column; gap: 12px; transition: margin .3s; }
 
 /* 全流程提示 */
 .flow { display: flex; align-items: center; gap: 8px; }
@@ -302,10 +302,7 @@ body.quake .shell > main, body.quake .scoreboard { animation: quake .28s; }
 .go { text-align: center; font-size: 2.6em; color: var(--yellow); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--ink); }
 
 /* 说明按钮与弹窗 */
-.help-fab { position: fixed; right: max(12px, calc((100vw - 880px) / 2 + 14px)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 58; width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh); font-family: var(--display); font-size: 15px; transform: rotate(-6deg); transition: transform .12s, box-shadow .12s; }
-.help-fab:hover { transform: rotate(0deg) translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
-.help-fab:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-.shell.handoff-mode .help-fab, .shell.drawer-open .help-fab, .shell.modal-open .help-fab { display: none; }
+.board-head .help-btn { margin-left: auto; background: var(--yellow); }
 .modal:has(.help-head) { max-width: 760px; }
 .help-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .help-tabs { flex: 1; min-width: 260px; } .help-tabs button { padding: 7px 4px; font-size: 13px; }
@@ -328,7 +325,6 @@ body.quake .shell > main, body.quake .scoreboard { animation: quake .28s; }
 .help-status small { color: var(--muted); }
 @media (max-width: 420px) {
   .help-faces { grid-template-columns: repeat(3, 1fr); }
-  .help-fab { width: 52px; height: 52px; font-size: 13px; right: 10px; bottom: 10px; }
 }
 
 /* 双人同屏交接 */
