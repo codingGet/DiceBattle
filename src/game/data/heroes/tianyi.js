@@ -40,7 +40,7 @@ export default {
       effects: [{ udmg: 12 }, { inflict: 'freeze', n: 1 }, { inflict: 'frostbite', n: 2 }, { gain: 'icesoul', n: 3 }] },
   ],
   defense: { name: '霜甲护魂', art: A + 'ab-defense.jpg', dice: 3,
-    perSymbol: { frost: { block: 1 }, crown: { reflect: 1 } } },
+    perSymbol: { crown: { reflect: 1 } } },
   cards: [
     { id: 'ty_up_frost3', name: '升级·霜刃',     art: A + 'card-up-frost3.jpg', cost: 2, timing: 'main', count: 1, effects: [{ upgrade: 'frost3' }] },
     { id: 'ty_up_storm',  name: '升级·天翼霜暴', art: A + 'card-up-storm.jpg',  cost: 2, timing: 'main', count: 1, effects: [{ upgrade: 'storm' }] },
