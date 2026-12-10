@@ -302,7 +302,7 @@ body.quake .shell > main, body.quake .scoreboard { animation: quake .28s; }
 .go { text-align: center; font-size: 2.6em; color: var(--yellow); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--ink); }
 
 /* 说明按钮与弹窗 */
-.help-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 58; width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh); font-family: var(--display); font-size: 15px; transform: rotate(-6deg); transition: transform .12s, box-shadow .12s; }
+.help-fab { position: fixed; right: max(12px, calc((100vw - 880px) / 2 + 14px)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 58; width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh); font-family: var(--display); font-size: 15px; transform: rotate(-6deg); transition: transform .12s, box-shadow .12s; }
 .help-fab:hover { transform: rotate(0deg) translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
 .help-fab:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 .shell.handoff-mode .help-fab, .shell.drawer-open .help-fab, .shell.modal-open .help-fab { display: none; }
