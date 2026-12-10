@@ -1,6 +1,7 @@
 // 状态效果定义。行为逻辑在 src/game/game.js 中按 id 实现。
 const ANGIE = `${import.meta.env.BASE_URL}art/heroes/angie/`;
 const TIANYI = `${import.meta.env.BASE_URL}art/heroes/tianyi/`;
+const JET = `${import.meta.env.BASE_URL}art/heroes/jet/`;
 
 export const STATUSES = {
   burn:   { name: '灼烧', icon: '🔥', max: 3, negative: true,  desc: '维持阶段：每层失去 1 点生命，然后移除 1 层。' },
@@ -18,4 +19,8 @@ export const STATUSES = {
   freeze:    { name: '冰封', icon: '🧊', img: `${TIANYI}st-freeze.png`, max: 1, negative: true, desc: '下一次进攻掷骰阶段少掷 1 次骰，然后移除。' },
   frostbite: { name: '霜蚀', icon: '🥶', img: `${TIANYI}st-frostbite.png`, max: 3, negative: true, desc: '下一次防御时每层少掷 1 颗防御骰（至少 1 颗），防御后清空。' },
   icesoul:   { name: '寒魄', icon: '💀', img: `${TIANYI}st-icesoul.png`, max: 3, negative: false, desc: '你的攻击结算后自动消耗：每层让对手失去 1 点生命（不可防御）。' },
+  // —— 血色装甲·杰特 ——
+  missile:   { name: '锁定飞弹', icon: '🚀', img: `${JET}st-missile.png`, max: 1, negative: true, desc: '在你的下一个维持阶段命中：失去 3 点生命（不可防御），然后移除。' },
+  thrust:    { name: '喷射机动', icon: '💥', img: `${JET}st-thrust.png`, max: 1, negative: false, desc: '你的下一次攻击 +2 伤害，攻击后移除。' },
+  overclock: { name: '超频', icon: '⚙️', img: `${JET}st-overclock.png`, max: 1, negative: false, desc: '下一次进攻掷骰阶段多掷 1 次，然后移除。' },
 };

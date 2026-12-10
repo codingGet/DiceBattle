@@ -53,7 +53,7 @@ export function abilityView(ability, upgraded) {
 }
 
 export function isAttack(effects) {
-  return effects.some((e) => e.dmg || e.udmg || e.dmgPer || e.rollDmg || e.inflict || e.stealCp);
+  return effects.some((e) => e.dmg || e.udmg || e.dmgPer || e.dmgPerUpgrade || e.rollDmg || e.inflict || e.stealCp);
 }
 
 export function describeReq(req, hero) {
@@ -76,6 +76,7 @@ export function describeEffect(e, hero) {
   if (e.udmg) return `造成 ${e.udmg} 点不可防御伤害`;
   if (e.rollDmg) return `掷 ${e.rollDmg} 颗骰，造成等同点数总和的伤害${e.doublesGain ? `；若点数相同，获得 ${STATUSES[e.doublesGain]?.name || e.doublesGain}` : ''}`;
   if (e.dmgPer) return `每个${hero?.symbols?.[e.dmgPer.sym]?.icon || e.dmgPer.sym}造成 ${e.dmgPer.n} 点伤害`;
+  if (e.dmgPerUpgrade) return `你每升级过 1 个技能，额外 +${e.dmgPerUpgrade} 伤害`;
   if (e.heal) return `回复 ${e.heal} 点生命`;
   if (e.cp) return `获得 ${e.cp} CP`;
   if (e.draw) return `抽 ${e.draw} 张牌`;

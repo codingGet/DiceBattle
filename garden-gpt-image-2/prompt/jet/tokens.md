@@ -1,0 +1,6 @@
+A sheet of three round status-effect tokens, each a circular die-cut sticker with a thick black outline and a blood-red rim, evenly spaced on cream paper:
+1) "Homing Missile" (锁定飞弹): a small sleek red missile streaking in from the top with a smoke trail toward a crimson lock-on reticle, on a gunmetal background.
+2) "Thruster Dodge" (喷射机动): an armored boot with a jet thruster blasting sideways, motion afterimages and a curved dodge arrow, on a black background.
+3) "Overclock" (超频): a hexagonal energy core overheating, red lightning arcs and a speedometer needle pinned to the max, on a deep crimson background.
+Bold readable icons, no text.
+Art style: bold sticker illustration fused with high-tech comic art — crisp hard-surface mechanical detail, specular highlights on lacquered armor, red neon glow and plasma heat haze, halftone shading accents; thick confident black outlines and a subtle hard drop shadow so it reads like a die-cut sticker on cream paper. Palette: gloss black, gunmetal grey, blood red, crimson neon, small hot-orange flame accents. Original character design; not Iron Man: no gold or yellow armor, no round glowing chest reactor, no classic faceplate with eye slits, no logos, no text, no letters, no watermark.

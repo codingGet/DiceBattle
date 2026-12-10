@@ -2,10 +2,12 @@
 import template from './_template.js';
 import angie from './angie.js';
 import tianyi from './tianyi.js';
+import jet from './jet.js';
 
 export const HEROES = [
   angie,
   tianyi,
+  jet,
   // 例如：import myHero from './myHero.js'; 然后写 myHero,
 ];
 

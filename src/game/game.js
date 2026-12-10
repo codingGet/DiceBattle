@@ -138,6 +138,12 @@ export function makeGame(cfg) {
       G.rollsLeft = Math.max(1, ROLLS_PER_TURN - 1);
       log(G, `${pname(G, pid)} 被冰封，本次只能掷 ${G.rollsLeft} 次`);
     }
+    // 超频：本次进攻多掷 1 次
+    if (p.statuses.overclock) {
+      p.statuses.overclock = 0;
+      G.rollsLeft += 1;
+      log(G, `${pname(G, pid)} 核心超频，本次可掷 ${G.rollsLeft} 次`);
+    }
     resetDice(G, pid, OFFENSE_DICE);
   };
 
@@ -295,6 +301,7 @@ export function makeGame(cfg) {
         if (e.dmg) dmg += e.dmg;
         if (e.udmg) udmg += e.udmg;
         if (e.dmgPer) dmg += (counts[e.dmgPer.sym] || 0) * e.dmgPer.n;
+        if (e.dmgPerUpgrade) dmg += Object.values(pa.upgrades).filter(Boolean).length * e.dmgPerUpgrade;
         if (e.rollDmg) {
           const rolls = Array.from({ length: e.rollDmg }, () => random.D6());
           const sum = rolls.reduce((x, y) => x + y, 0);
@@ -304,8 +311,9 @@ export function makeGame(cfg) {
         }
       }
       if (dmg + udmg > 0) {
-        let bonus = (pa.statuses.rage || 0) - (pa.statuses.weaken ? 2 : 0);
+        let bonus = (pa.statuses.rage || 0) - (pa.statuses.weaken ? 2 : 0) + (pa.statuses.thrust ? 2 : 0);
         pa.statuses.rage = 0;
+        pa.statuses.thrust = 0;
         pa.statuses.weaken = 0;
         if (dmg > 0) dmg = Math.max(0, dmg + bonus);
         else udmg = Math.max(0, udmg + bonus);
@@ -486,6 +494,10 @@ export function makeGame(cfg) {
           p.statuses.burn -= 1;
         }
         if (p.statuses.poison > 0) loseHp(G, pid, p.statuses.poison, '中毒');
+        if (p.statuses.missile) {
+          p.statuses.missile = 0;
+          loseHp(G, pid, 3, '锁定飞弹');
+        }
         // 收入阶段（先手首回合跳过）
         if (ctx.turn > 1) {
           gainCp(G, pid, 1);

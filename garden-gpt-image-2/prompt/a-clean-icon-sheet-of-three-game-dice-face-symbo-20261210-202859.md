@@ -1,0 +1,6 @@
+A clean icon sheet of three game dice face symbols, arranged in a single row on cream paper, each inside a rounded square gloss-black tile with a thick black border and a thin red neon inner rim:
+1) "Baton" (能量棍): a single short energy baton glowing red, crackling with a small zig-zag of red electricity.
+2) "Target" (锁定): a crimson targeting reticle — a circle with four corner brackets and a center dot, like a HUD lock-on.
+3) "Core" (核心): a hexagonal crimson energy core with glowing inner facets and short radiating light rays.
+Icons are bold, simple, instantly readable at small sizes, flat colors with subtle metallic sheen, centered and evenly spaced.
+Art style: bold sticker illustration fused with high-tech comic art — crisp hard-surface mechanical detail, specular highlights on lacquered armor, red neon glow and plasma heat haze, halftone shading accents; thick confident black outlines and a subtle hard drop shadow so it reads like a die-cut sticker on cream paper. Palette: gloss black, gunmetal grey, blood red, crimson neon, small hot-orange flame accents. Original character design; not Iron Man: no gold or yellow armor, no round glowing chest reactor, no classic faceplate with eye slits, no logos, no text, no letters, no watermark.

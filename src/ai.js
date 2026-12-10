@@ -2,7 +2,7 @@
 // 掷骰用蒙特卡洛估算每种保留组合的期望收益。
 import { satisfies, abilityView, isAttack, symbolCounts, HAND_LIMIT, DEFAULT_HP } from './game/rules.js';
 
-const STATUS_VALUE = { burn: 2, poison: 3, stun: 5, weaken: 1.5, shield: 2.5, evade: 1.5, rage: 1, chain: 2.5, entangle: 2, veil: 2, freeze: 2.5, frostbite: 1.5, icesoul: 1.5 };
+const STATUS_VALUE = { burn: 2, poison: 3, stun: 5, weaken: 1.5, shield: 2.5, evade: 1.5, rage: 1, chain: 2.5, entangle: 2, veil: 2, freeze: 2.5, frostbite: 1.5, icesoul: 1.5, missile: 3.5, thrust: 1.8, overclock: 2 };
 
 export function createAI(helpers) {
   const { heroById, cards, canPlayCard } = helpers;
@@ -25,6 +25,7 @@ export function createAI(helpers) {
       if (e.udmg) dmg += e.udmg * 1.2;
       if (e.rollDmg) dmg += e.rollDmg * 3.5 * 0.85 + (e.doublesGain ? 0.6 : 0);
       if (e.dmgPer) dmg += (counts[e.dmgPer.sym] || 0) * e.dmgPer.n * 0.85;
+      if (e.dmgPerUpgrade) dmg += Object.values(self.upgrades).filter(Boolean).length * e.dmgPerUpgrade * 0.85;
       if (e.heal) v += Math.min(e.heal, maxHp - self.hp) * (self.hp < maxHp * 0.4 ? 1.2 : 0.6);
       if (e.cp) v += e.cp * 0.7;
       if (e.draw) v += e.draw * 0.8;
