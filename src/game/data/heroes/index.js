@@ -3,11 +3,13 @@ import template from './_template.js';
 import angie from './angie.js';
 import tianyi from './tianyi.js';
 import jet from './jet.js';
+import sky from './sky.js';
 
 export const HEROES = [
   angie,
   tianyi,
   jet,
+  sky,
   // 例如：import myHero from './myHero.js'; 然后写 myHero,
 ];
 

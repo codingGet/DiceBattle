@@ -223,10 +223,12 @@ export function makeGame(cfg) {
   };
 
   // ---------- 卡牌 ----------
+  const cardCost = (p, card) => Math.max(0, card.cost - (p.statuses.clarity ? 1 : 0));
   const canPlayCard = (G, pid, card, params = {}) => {
     const p = G.players[pid];
     if (G.awaiting !== pid) return false;
-    if (card.cost > p.cp) return false;
+    if (p.statuses.seal) return false;
+    if (cardCost(p, card) > p.cp) return false;
     if (card.hero && card.hero !== p.heroId) return false;
     const myOffense = G.step === 'offense' && G.diceOwner === pid && G.rolled;
     if (card.timing === 'main' && !(G.step === 'main1' || G.step === 'main2')) return false;
@@ -311,9 +313,10 @@ export function makeGame(cfg) {
         }
       }
       if (dmg + udmg > 0) {
-        let bonus = (pa.statuses.rage || 0) - (pa.statuses.weaken ? 2 : 0) + (pa.statuses.thrust ? 2 : 0);
+        let bonus = (pa.statuses.rage || 0) - (pa.statuses.weaken ? 2 : 0) + (pa.statuses.thrust ? 2 : 0) + (pa.statuses.starmark || 0);
         pa.statuses.rage = 0;
         pa.statuses.thrust = 0;
+        pa.statuses.starmark = 0;
         pa.statuses.weaken = 0;
         if (dmg > 0) dmg = Math.max(0, dmg + bonus);
         else udmg = Math.max(0, udmg + bonus);
@@ -382,7 +385,8 @@ export function makeGame(cfg) {
       if (needsDie && params.die === undefined) return INVALID_MOVE;
       if (card.effects.some((e) => e.setDie) && params.value === undefined) return INVALID_MOVE;
 
-      p.cp -= card.cost;
+      p.cp -= cardCost(p, card);
+      p.statuses.clarity = 0;
       p.discard.push(p.hand.splice(hi, 1)[0]);
       log(G, `${pname(G, playerID)} 打出【${card.name}】`);
       const o = opp(playerID);
@@ -477,6 +481,14 @@ export function makeGame(cfg) {
       order: {
         first: () => cfg.first,
         next: ({ ctx }) => (ctx.playOrderPos + 1) % ctx.numPlayers,
+      },
+      onEnd: ({ G, ctx }) => {
+        // 封咒持续到被封玩家自己的回合结束
+        const p = G.players[ctx.currentPlayer];
+        if (p.statuses.seal) {
+          p.statuses.seal = 0;
+          log(G, `${pname(G, ctx.currentPlayer)} 的封咒解除`);
+        }
       },
       onBegin: ({ G, ctx, random }) => {
         const pid = ctx.currentPlayer;

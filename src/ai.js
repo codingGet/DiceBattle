@@ -2,7 +2,7 @@
 // 掷骰用蒙特卡洛估算每种保留组合的期望收益。
 import { satisfies, abilityView, isAttack, symbolCounts, HAND_LIMIT, DEFAULT_HP } from './game/rules.js';
 
-const STATUS_VALUE = { burn: 2, poison: 3, stun: 5, weaken: 1.5, shield: 2.5, evade: 1.5, rage: 1, chain: 2.5, entangle: 2, veil: 2, freeze: 2.5, frostbite: 1.5, icesoul: 1.5, missile: 3.5, thrust: 1.8, overclock: 2 };
+const STATUS_VALUE = { burn: 2, poison: 3, stun: 5, weaken: 1.5, shield: 2.5, evade: 1.5, rage: 1, chain: 2.5, entangle: 2, veil: 2, freeze: 2.5, frostbite: 1.5, icesoul: 1.5, missile: 3.5, thrust: 1.8, overclock: 2, starmark: 1, seal: 2, clarity: 0.8 };
 
 export function createAI(helpers) {
   const { heroById, cards, canPlayCard } = helpers;

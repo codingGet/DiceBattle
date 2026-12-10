@@ -862,7 +862,8 @@ export class GameView {
     const canSell = myTurn && ['main1', 'main2', 'discard'].includes(G.step);
     let why = '';
     if (!canPlay && myTurn) {
-      if (card.cost > p.cp) why = 'CP 不足';
+      if (p.statuses.seal) why = '被封咒，不能出牌';
+      else if (Math.max(0, card.cost - (p.statuses.clarity ? 1 : 0)) > p.cp) why = 'CP 不足';
       else if (card.timing === 'main') why = '只能在主阶段使用';
       else if (card.timing === 'roll') why = '只能在自己掷骰后使用';
       else why = '当前无法使用';

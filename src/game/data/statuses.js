@@ -2,6 +2,7 @@
 const ANGIE = `${import.meta.env.BASE_URL}art/heroes/angie/`;
 const TIANYI = `${import.meta.env.BASE_URL}art/heroes/tianyi/`;
 const JET = `${import.meta.env.BASE_URL}art/heroes/jet/`;
+const SKY = `${import.meta.env.BASE_URL}art/heroes/sky/`;
 
 export const STATUSES = {
   burn:   { name: '灼烧', icon: '🔥', max: 3, negative: true,  desc: '维持阶段：每层失去 1 点生命，然后移除 1 层。' },
@@ -23,4 +24,8 @@ export const STATUSES = {
   missile:   { name: '锁定飞弹', icon: '🚀', img: `${JET}st-missile.png`, max: 1, negative: true, desc: '在你的下一个维持阶段命中：失去 3 点生命（不可防御），然后移除。' },
   thrust:    { name: '喷射机动', icon: '💥', img: `${JET}st-thrust.png`, max: 1, negative: false, desc: '你的下一次攻击 +2 伤害，攻击后移除。' },
   overclock: { name: '超频', icon: '⚙️', img: `${JET}st-overclock.png`, max: 1, negative: false, desc: '下一次进攻掷骰阶段多掷 1 次，然后移除。' },
+  // —— 圣蓝法师·天空 ——
+  starmark:  { name: '星印', icon: '⭐', img: `${SKY}st-starmark.png`, max: 3, negative: false, desc: '你的下一次攻击每层 +1 伤害，攻击后移除。' },
+  seal:      { name: '封咒', icon: '⛓️', img: `${SKY}st-seal.png`, max: 1, negative: true, desc: '不能打出任何卡牌，直到你的下个回合结束。' },
+  clarity:   { name: '澄明', icon: '🌙', img: `${SKY}st-clarity.png`, max: 1, negative: false, desc: '你打出的下一张卡牌少花 1 CP，打出后移除。' },
 };
