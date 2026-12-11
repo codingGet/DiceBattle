@@ -1,6 +1,7 @@
+import { BASE } from '../../base.js';
 // 圣蓝法师·天空 —— 原创英雄（蓝白法袍的法师）。
 // 技能、卡牌、数值均为本作原创设计；美术由 Codex 绘制，见 public/art/heroes/sky/。
-const A = `${import.meta.env.BASE_URL}art/heroes/sky/`;
+const A = `${BASE}art/heroes/sky/`;
 
 export default {
   id: 'sky',

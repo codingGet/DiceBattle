@@ -377,3 +377,23 @@ body.quake .shell > main, body.quake .scoreboard { animation: quake .28s; }
   .phase-tag { max-width: 27vw; font-size: 11px; }
   .turn-tag { font-size: 11px; padding: 2px 6px; }
 }
+
+/* ---------- 联网对战 ---------- */
+.setup .txt { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 18px; border: var(--bw) solid var(--ink); border-radius: 14px; background: #fff; box-shadow: var(--sh); margin-bottom: 12px; }
+.setup .txt:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.setup .join-row { display: flex; gap: 10px; align-items: stretch; margin-top: 4px; }
+.setup .join-row .txt { margin: 0; flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 4px; font-weight: 800; text-align: center; }
+.setup .join-row .btn { margin: 0; flex: none; }
+.setup .btn.big + .btn.big { margin-top: 12px; }
+.room-code { font-size: 44px; font-weight: 900; letter-spacing: 10px; text-align: center; padding: 14px; background: var(--yellow); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--sh); margin-bottom: 12px; }
+.net-tip { font-size: 13px; opacity: .75; text-align: center; margin: 10px 0; }
+.net-wait { text-align: center; font-weight: 800; margin: 18px 0; animation: netPulse 1.4s ease-in-out infinite; }
+.net-err { color: #c8102e; font-weight: 800; text-align: center; margin: 10px 0; }
+@keyframes netPulse { 50% { opacity: .35; } }
+body.net-down::after { content: '网络连接中断，正在重试…'; position: fixed; left: 50%; top: 8px; transform: translateX(-50%); z-index: 999; background: #c8102e; color: #fff; font-weight: 800; padding: 6px 14px; border: var(--bw) solid var(--ink); border-radius: 999px; }
+
+/* ---------- 首页【刷新】 ---------- */
+.setup { position: relative; }
+.setup .refresh-app { position: absolute; top: 14px; right: 12px; padding: 6px 12px; font-size: 14px; font-weight: 900; background: #fff; transform: rotate(2deg); z-index: 2; }
+.setup .refresh-app:disabled { opacity: .7; }
+.build-ver { text-align: center; font-size: 12px; opacity: .55; margin: 18px 0 0; }

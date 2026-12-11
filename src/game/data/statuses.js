@@ -1,8 +1,9 @@
+import { BASE } from '../base.js';
 // 状态效果定义。行为逻辑在 src/game/game.js 中按 id 实现。
-const ANGIE = `${import.meta.env.BASE_URL}art/heroes/angie/`;
-const TIANYI = `${import.meta.env.BASE_URL}art/heroes/tianyi/`;
-const JET = `${import.meta.env.BASE_URL}art/heroes/jet/`;
-const SKY = `${import.meta.env.BASE_URL}art/heroes/sky/`;
+const ANGIE = `${BASE}art/heroes/angie/`;
+const TIANYI = `${BASE}art/heroes/tianyi/`;
+const JET = `${BASE}art/heroes/jet/`;
+const SKY = `${BASE}art/heroes/sky/`;
 
 export const STATUSES = {
   burn:   { name: '灼烧', icon: '🔥', max: 3, negative: true,  desc: '维持阶段：每层失去 1 点生命，然后移除 1 层。' },

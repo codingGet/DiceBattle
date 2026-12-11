@@ -1,7 +1,7 @@
 // boardgame.io 游戏定义。
 // 回合内流程用 G.step 管理：main1 → offense → (defense) → main2 → discard。
 // G.awaiting 表示当前该谁操作（防御时是非当前玩家），所有招式都会校验 playerID。
-import { INVALID_MOVE, ActivePlayers } from 'boardgame.io/core';
+import { INVALID_MOVE, ActivePlayers } from 'boardgame.io/dist/esm/core.js';
 import { STATUSES } from './data/statuses.js';
 import { GENERIC_CARDS } from './data/cards.js';
 import {
@@ -22,6 +22,7 @@ export function buildCardIndex(heroes) {
  * @param {string[]} cfg.picks   [玩家0英雄id, 玩家1英雄id]
  * @param {number}   cfg.first   先手玩家下标 0/1
  * @param {string[]} [cfg.labels] 两位玩家的称呼，默认 ['你','对手']
+ * @param {boolean}  [cfg.online] 联网对战：隐藏对手信息，招式只在服务器结算
  */
 export function makeGame(cfg) {
   const heroById = Object.fromEntries(cfg.heroes.map((h) => [h.id, h]));
@@ -518,7 +519,27 @@ export function makeGame(cfg) {
       },
     },
 
-    moves,
+    // 联网模式：招式只在服务器上结算（client:false），客户端不做乐观更新，
+    // 避免拿着被隐藏的牌库 / 手牌在本地算出错误结果。
+    moves: cfg.online
+      ? Object.fromEntries(Object.entries(moves).map(([k, fn]) => [k, { move: fn, client: false }]))
+      : moves,
+
+    // 联网时服务器只把「该玩家能看到的」状态发给他：
+    // 双方牌库顺序、对手手牌都替换为等长占位，界面只显示张数。
+    // 本地模式（人机 / 同屏）不隐藏，保持原样。
+    playerView: ({ G, playerID }) => {
+      if (!cfg.online) return G;
+      const players = {};
+      for (const [pid, p] of Object.entries(G.players)) {
+        players[pid] = {
+          ...p,
+          deck: p.deck.map(() => null),
+          hand: pid === playerID ? p.hand : p.hand.map((_, i) => ({ uid: `hidden${i}`, id: null })),
+        };
+      }
+      return { ...G, players };
+    },
 
     endIf: ({ G }) => {
       const a = G.players['0'].hp <= 0;

@@ -1,6 +1,7 @@
+import { BASE } from '../../base.js';
 // 血色装甲·杰特 —— 原创英雄（黑红科技战甲）。
 // 技能、卡牌、数值均为本作原创设计；美术由 Codex 绘制，见 public/art/heroes/jet/。
-const A = `${import.meta.env.BASE_URL}art/heroes/jet/`;
+const A = `${BASE}art/heroes/jet/`;
 
 export default {
   id: 'jet',

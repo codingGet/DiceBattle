@@ -1,6 +1,7 @@
+import { BASE } from '../../base.js';
 // 冰霜亡灵·天翼 —— 原创英雄（冰霜元素女亡灵）。
 // 技能、卡牌、数值均为本作原创设计；美术由 Codex 绘制，见 public/art/heroes/tianyi/。
-const A = `${import.meta.env.BASE_URL}art/heroes/tianyi/`;
+const A = `${BASE}art/heroes/tianyi/`;
 
 export default {
   id: 'tianyi',

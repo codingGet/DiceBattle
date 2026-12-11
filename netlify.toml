@@ -1,0 +1,7 @@
+# Netlify 部署配置：网页 + 联网对战 API（netlify/functions/api.mjs，路径 /api/*）
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"

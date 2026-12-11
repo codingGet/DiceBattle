@@ -60,7 +60,7 @@ export class GameView {
   constructor(root, helpers, dispatch, onQuit, opts = {}) {
     this.hotseat = opts.mode === 'hotseat';
     this.labels = opts.labels || ['你', '对手'];
-    this.viewer = '0';
+    this.viewer = opts.viewer || '0';
     this.root = root;
     this.h = helpers;
     this.dispatch = dispatch;
